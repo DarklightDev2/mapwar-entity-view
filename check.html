@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Entity portal · Check a code</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>Check a registration code</h1>
+  <p>Paste a code a player sent you. This page shows which entity it names and its fingerprint, so you can compare it with the fingerprint the player saw. Everything happens in this browser; nothing is sent anywhere or saved.</p>
+
+  <form id="check-form" class="card" autocomplete="off" novalidate>
+    <label for="code">Registration code</label>
+    <textarea id="code" rows="6" spellcheck="false" placeholder="RPK1.…"></textarea>
+    <button type="submit">Check</button>
+    <div id="result" aria-live="polite"></div>
+  </form>
+</main>
+<script src="assets/crypto.js"></script>
+<script src="assets/check.js"></script>
+</body>
+</html>

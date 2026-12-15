@@ -45,7 +45,7 @@ Tell Claude "publish session N" with the one-line action and result for each ent
 |---|---|
 | Player forgot their password | They make a new code on the setup page; replace the old code and publish. History is rebuilt from the sheet, so nothing is lost. |
 | New entity | Add its row on Entities, then give it a Portal ID: `python tools/build.py --new-id` (or ask Claude). |
-| Check a code arrived intact | `python tools/build.py --check-code "RPK1...."` prints its key fingerprint; the player saw the same fingerprint on the setup page. |
+| Check a code arrived intact | Open `check.html` on the portal site and paste the code (or run `python tools/build.py --check-code "RPK1...."`). Compare the fingerprint with the one the player saw on the setup page. |
 | Hide the cause of a modifier | Modifiers tab, *Shown to player* = *Effect only*. The player sees "Unexplained change" with the real percentage. |
 | Remove an entity's page | Clear its Portal ID and publish; its file is deleted. |
 | New contract | The calculator's Checks line gives its end year; type it in Assets, *Contract ends (year)*. It stops paying by itself. |
@@ -67,6 +67,7 @@ Never shown: any Notes column, the Player column, Value and PT of assets, Market
 |---|---|
 | `index.html`, `assets/viewer.js` | The page players open with their personal link |
 | `setup.html`, `assets/setup.js` | The one-time password setup page |
+| `check.html`, `assets/check.js` | The GM's page for checking a registration code's fingerprint |
 | `assets/crypto.js` | The encryption code both pages share |
 | `assets/style.css` | Layout, light and dark |
 | `vendor/` | Argon2id and the password-strength checker, copied in with their licenses |

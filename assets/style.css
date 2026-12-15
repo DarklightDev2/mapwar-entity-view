@@ -135,3 +135,5 @@ tbody tr:last-child td { border-bottom: none; }
 }
 [hidden] { display: none !important; }
 #label-other { margin-top: 8px; }
+#result .ok { color: var(--good); font-weight: 700; }
+#result .error { color: var(--bad); font-weight: 600; }
