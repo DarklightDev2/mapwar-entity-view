@@ -25,8 +25,21 @@
   </section>
 
   <form id="setup-form" class="card" autocomplete="off" novalidate>
-    <label for="label">Entity name <span class="muted">(so Investigator knows whose code this is)</span></label>
-    <input id="label" type="text" maxlength="80" required>
+    <label for="label">Your entity</label>
+    <select id="label" required>
+      <option value="" selected disabled>Choose your entity</option>
+      <option>Blink Locomotion Corporation</option>
+      <option>C.W.R.C.</option>
+      <option>Eximos Partnership</option>
+      <option>League of Meilichtan Unity</option>
+      <option>Oplot PMC and MRC</option>
+      <option>Poisoned Syndicate</option>
+      <option>S.I.N news</option>
+      <option>Star Gazer Corporation</option>
+      <option>Sugarveil Culinary</option>
+      <option value="__other__">Not listed (type it)</option>
+    </select>
+    <input id="label-other" type="text" maxlength="80" placeholder="Entity name" hidden>
 
     <label for="pw">Password</label>
     <input id="pw" type="password" autocomplete="new-password" minlength="12" required>

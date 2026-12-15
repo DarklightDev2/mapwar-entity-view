@@ -3,6 +3,8 @@
   const $ = (id) => document.getElementById(id);
   const form = $('setup-form');
   const label = $('label');
+  const other = $('label-other');
+  const labelText = () => (label.value === '__other__' ? other.value : label.value).trim();
   const pw = $('pw');
   const pw2 = $('pw2');
   const btn = $('create');
@@ -15,7 +17,7 @@
 
   function assess() {
     const p = pw.value;
-    const userWords = label.value.split(/\s+/).filter(Boolean).concat(['portal', 'password', 'entity']);
+    const userWords = labelText().split(/\s+/).filter(Boolean).concat(['portal', 'password', 'entity']);
     if (!p) {
       bar.className = '';
       bar.style.width = '0';
@@ -39,11 +41,12 @@
   function update() {
     const ok = assess();
     const same = pw.value.length > 0 && pw.value === pw2.value;
-    btn.disabled = !(ok && same && label.value.trim().length > 0);
+    btn.disabled = !(ok && same && labelText().length > 0);
     status.textContent = pw2.value && !same ? 'The two passwords do not match.' : '';
   }
 
-  [label, pw, pw2].forEach((el) => el.addEventListener('input', update));
+  [label, other, pw, pw2].forEach((el) => el.addEventListener('input', update));
+  label.addEventListener('change', () => { other.hidden = label.value !== '__other__'; if (!other.hidden) other.focus(); update(); });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -51,7 +54,7 @@
     btn.disabled = true;
     status.textContent = 'Creating your code. This takes a few seconds…';
     try {
-      const r = await Portal.createRegistration(pw.value, label.value);
+      const r = await Portal.createRegistration(pw.value, labelText());
       $('code').value = r.code;
       $('fp').textContent = r.fingerprint;
       $('result').hidden = false;
