@@ -13,19 +13,19 @@
 <body>
 <main class="narrow">
   <h1>Set your portal password</h1>
-  <p class="lead">Choose the password you will use to open your entity's page. This page turns it into a registration code. Send the code to your GM in your private channel.</p>
+  <p class="lead">Choose the password you will use to open your entity's page. This page turns it into a registration code. Send the code to Investigator in your private channel.</p>
 
   <section class="card">
     <h2>Why this is safe</h2>
     <ul class="plain">
-      <li>Your password never leaves this browser. The code does not contain it, so your GM never sees it.</li>
-      <li>Your GM uses the code to lock your entity's data so only your password opens it.</li>
+      <li>Your password never leaves this browser. The code does not contain it, so Investigator never sees it.</li>
+      <li>Investigator uses the code to lock your entity's data so only your password opens it.</li>
       <li>Do not reuse a password from any real account. Anyone can download the locked files and try guessing, so it has to be strong.</li>
     </ul>
   </section>
 
   <form id="setup-form" class="card" autocomplete="off" novalidate>
-    <label for="label">Entity name <span class="muted">(so your GM knows whose code this is)</span></label>
+    <label for="label">Entity name <span class="muted">(so Investigator knows whose code this is)</span></label>
     <input id="label" type="text" maxlength="80" required>
 
     <label for="pw">Password</label>
@@ -42,10 +42,10 @@
 
   <section id="result" class="card" hidden>
     <h2>Your registration code</h2>
-    <p>Copy all of it and send it to your GM. It is safe to send in your channel.</p>
+    <p>Copy all of it and send it to Investigator. It is safe to send in your channel.</p>
     <textarea id="code" readonly rows="6" spellcheck="false"></textarea>
     <button id="copy" type="button">Copy code</button>
-    <p>Key fingerprint: <strong id="fp"></strong> <span class="muted">(your GM can read this back to confirm the code arrived intact)</span></p>
+    <p>Key fingerprint: <strong id="fp"></strong> <span class="muted">(Investigator can read this back to confirm the code arrived intact)</span></p>
     <p class="muted">Forgot your password later? Make a new code here and send it again. Your history is not lost.</p>
   </section>
 </main>

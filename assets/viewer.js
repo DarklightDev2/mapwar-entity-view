@@ -124,7 +124,7 @@
             last.action ? ' · ' + last.action : '',
             last.result ? el('span', 'badge r-' + String(last.result).toLowerCase().replace(/\s+/g, '-'), last.result) : ''),
           last.note ? el('p', null, last.note) : null,
-          last.gm ? el('p', 'muted', 'GM adjustment: ' + last.gm + (last.gmReason ? ' · ' + last.gmReason : '')) : null,
+          last.gm ? el('p', 'muted', 'Investigator’s adjustment: ' + last.gm + (last.gmReason ? ' · ' + last.gmReason : '')) : null,
           el('div', 'mini-grid', [
             ['Funds before', money(last.fundsBefore)], ['Income', money(last.income)], ['Costs', money(last.costs)],
             ['Loan payments', money(last.loans)], ['Net', signed(last.net)], ['Funds after', money(last.fundsAfter)],
@@ -190,7 +190,7 @@
       chart(hist),
       hist.length
         ? (hist.some((h) => h.gm)
-          ? table(['Session', 'Years', 'Action', 'Result', 'GM adjustment', 'Income', 'Costs', 'Loans', 'Net', 'Funds after'],
+          ? table(['Session', 'Years', 'Action', 'Result', 'Investigator’s adjustment', 'Income', 'Costs', 'Loans', 'Net', 'Funds after'],
               hist.slice().reverse().map((h) => [text(h.turn), text(h.years), text(h.action), text(h.result), h.gm ? h.gm + (h.gmReason ? ': ' + h.gmReason : '') : '—', money(h.income), money(h.costs), money(h.loans), signed(h.net), money(h.fundsAfter)]),
               [5, 6, 7, 8, 9])
           : table(['Session', 'Years', 'Action', 'Result', 'Income', 'Costs', 'Loans', 'Net', 'Funds after'],
@@ -211,7 +211,7 @@
     const msg = $('login-msg');
     id = decodeURIComponent((location.hash || '').slice(1));
     if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
-      msg.textContent = 'Open this page with the personal link your GM sent you.';
+      msg.textContent = 'Open this page with the personal link Investigator sent you.';
       return;
     }
     try {
@@ -224,7 +224,7 @@
       $('pw').focus();
     } catch (e) {
       msg.textContent = e.message === 'not-found'
-        ? 'This link has no published data yet. Ask your GM to publish after you register.'
+        ? 'This link has no published data yet. Ask Investigator to publish after you register.'
         : 'Could not load your data (' + e.message + '). Try again later.';
     }
   }
