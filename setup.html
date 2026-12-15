@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Entity portal · Set your password</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>Set your portal password</h1>
+  <p class="lead">Choose the password you will use to open your entity's page. This page turns it into a registration code. Send the code to your GM in your private channel.</p>
+
+  <section class="card">
+    <h2>Why this is safe</h2>
+    <ul class="plain">
+      <li>Your password never leaves this browser. The code does not contain it, so your GM never sees it.</li>
+      <li>Your GM uses the code to lock your entity's data so only your password opens it.</li>
+      <li>Do not reuse a password from any real account. Anyone can download the locked files and try guessing, so it has to be strong.</li>
+    </ul>
+  </section>
+
+  <form id="setup-form" class="card" autocomplete="off" novalidate>
+    <label for="label">Entity name <span class="muted">(so your GM knows whose code this is)</span></label>
+    <input id="label" type="text" maxlength="80" required>
+
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="new-password" minlength="12" required>
+    <div class="meter" aria-hidden="true"><div id="meter-bar"></div></div>
+    <p id="strength" class="muted" aria-live="polite">At least 12 characters. Four or more random words work well, for example: <em>copper lantern ostrich velvet</em>.</p>
+
+    <label for="pw2">Type it again</label>
+    <input id="pw2" type="password" autocomplete="new-password" required>
+
+    <button id="create" type="submit" disabled>Create my code</button>
+    <p id="status" class="muted" aria-live="polite"></p>
+  </form>
+
+  <section id="result" class="card" hidden>
+    <h2>Your registration code</h2>
+    <p>Copy all of it and send it to your GM. It is safe to send in your channel.</p>
+    <textarea id="code" readonly rows="6" spellcheck="false"></textarea>
+    <button id="copy" type="button">Copy code</button>
+    <p>Key fingerprint: <strong id="fp"></strong> <span class="muted">(your GM can read this back to confirm the code arrived intact)</span></p>
+    <p class="muted">Forgot your password later? Make a new code here and send it again. Your history is not lost.</p>
+  </section>
+</main>
+<script src="vendor/zxcvbn.js"></script>
+<script src="vendor/argon2.umd.min.js"></script>
+<script src="assets/crypto.js"></script>
+<script src="assets/setup.js"></script>
+</body>
+</html>

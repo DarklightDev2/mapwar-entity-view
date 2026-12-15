@@ -1,0 +1,7 @@
+# Never commit the ledger itself: it is readable. Only the encrypted files in data/ belong here.
+*.xlsx
+*.csv
+ledger*
+snapshot*
+tools/__pycache__/
+.DS_Store

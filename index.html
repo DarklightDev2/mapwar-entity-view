@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Entity portal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main id="app">
+  <section id="login" class="narrow">
+    <h1>Entity portal</h1>
+    <p id="login-msg" class="lead">Loading…</p>
+    <form id="login-form" class="card" autocomplete="off" hidden>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button id="unlock" type="submit">Open</button>
+      <p id="login-status" class="muted" aria-live="polite"></p>
+    </form>
+    <p class="muted small">First time here? Your GM will send you a setup link to choose your password.</p>
+  </section>
+  <section id="dash" hidden></section>
+</main>
+<script src="vendor/argon2.umd.min.js"></script>
+<script src="assets/crypto.js"></script>
+<script src="assets/viewer.js"></script>
+</body>
+</html>
